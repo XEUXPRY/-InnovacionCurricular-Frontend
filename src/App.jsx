@@ -7,8 +7,15 @@ import Contacto from './pages/corporativas/Contacto';
 import Nosotros from './pages/corporativas/Nosotros';
 import Login from './pages/auth/Login';
 import Dashboard from './pages/admin/Dashboard';
-import ListaEnfoques from './pages/admin/enfoques/ListaEnfoques';   // ← NUEVO
+import ListaPracticas from './pages/admin/practicas-estrategias/ListaPracticas';
+import ListaEnfoques from './pages/admin/enfoques/ListaEnfoques'; 
+import ListaAreas from './pages/admin/areas-conocimiento/ListaAreas';
+import ListaUniversidades from './pages/admin/universidades/ListaUniversidades';
+import ListaAspectos from './pages/admin/aspectos-normativos/ListaAspectos';
+import ListaCarInnovaciones from './pages/admin/car-innovacion/ListaCarInnovaciones';
+import ListaAliados from './pages/admin/aliados/ListaAliados';
 import NotFound from './pages/NotFound';
+
 
 function App() {
   return (
@@ -23,6 +30,12 @@ function App() {
           <Route path="login" element={<Login />} />
           <Route path="admin" element={<Dashboard />} />
           <Route path="admin/enfoques" element={<ListaEnfoques />} />   {/* ← NUEVO */}
+          <Route path="admin/practicas-estrategias" element={<ListaPracticas />} />
+          <Route path="admin/areas-conocimiento" element={<ListaAreas />} />
+          <Route path="admin/universidades" element={<ListaUniversidades />} />
+          <Route path="admin/aspectos-normativos" element={<ListaAspectos />} />
+          <Route path="admin/car-innovacion" element={<ListaCarInnovaciones />} />
+          <Route path="admin/aliados" element={<ListaAliados />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
