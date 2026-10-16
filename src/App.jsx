@@ -14,6 +14,8 @@ import ListaUniversidades from './pages/admin/universidades/ListaUniversidades';
 import ListaAspectos from './pages/admin/aspectos-normativos/ListaAspectos';
 import ListaCarInnovaciones from './pages/admin/car-innovacion/ListaCarInnovaciones';
 import ListaAliados from './pages/admin/aliados/ListaAliados';
+import ListaFacultades from './pages/admin/facultades/ListaFacultades';
+import ListaProgramas from './pages/admin/programas/ListaProgramas';
 import NotFound from './pages/NotFound';
 
 
@@ -36,6 +38,8 @@ function App() {
           <Route path="admin/aspectos-normativos" element={<ListaAspectos />} />
           <Route path="admin/car-innovacion" element={<ListaCarInnovaciones />} />
           <Route path="admin/aliados" element={<ListaAliados />} />
+          <Route path="admin/facultades" element={<ListaFacultades />} />
+          <Route path="admin/programas" element={<ListaProgramas />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
