@@ -16,6 +16,11 @@ import ListaCarInnovaciones from './pages/admin/car-innovacion/ListaCarInnovacio
 import ListaAliados from './pages/admin/aliados/ListaAliados';
 import ListaFacultades from './pages/admin/facultades/ListaFacultades';
 import ListaProgramas from './pages/admin/programas/ListaProgramas';
+import ListaAcreditaciones from './pages/admin/acreditaciones/ListaAcreditaciones';
+import ListaRegistroCalificados from './pages/admin/registro-calificados/ListaRegistroCalificados';
+import ListaActivAcademicas from './pages/admin/activ-academicas/ListaActivAcademicas';
+import ListaPasantias from './pages/admin/pasantias/ListaPasantias';
+import ListaPremios from './pages/admin/premios/ListaPremios';
 import NotFound from './pages/NotFound';
 
 
@@ -40,6 +45,11 @@ function App() {
           <Route path="admin/aliados" element={<ListaAliados />} />
           <Route path="admin/facultades" element={<ListaFacultades />} />
           <Route path="admin/programas" element={<ListaProgramas />} />
+          <Route path="admin/acreditaciones" element={<ListaAcreditaciones />} />
+          <Route path="admin/registro-calificados" element={<ListaRegistroCalificados />} />
+          <Route path="admin/activ-academicas" element={<ListaActivAcademicas />} />
+          <Route path="admin/pasantias" element={<ListaPasantias />} />
+          <Route path="admin/premios" element={<ListaPremios />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
