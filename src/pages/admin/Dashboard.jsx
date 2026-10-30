@@ -16,6 +16,9 @@ const adminItems = [
   { path: 'activ-academicas', titulo: 'Actividades Académicas', desc: 'Actividades académicas y sus diseños curriculares' },
   { path: 'pasantias', titulo: 'Pasantías', desc: 'Pasantías académicas por programa' },
   { path: 'premios', titulo: 'Premios', desc: 'Premios y reconocimientos académicos por programa' },
+  { path: 'usuarios', titulo: 'Usuarios', desc: 'Gestión de usuarios del sistema' },
+  { path: 'roles', titulo: 'Roles', desc: 'Roles y permisos de acceso' },
+  { path: 'rol-usuarios', titulo: 'Asignación de Roles', desc: 'Asignar roles a usuarios' },
 ];
 
 const Dashboard = () => {
