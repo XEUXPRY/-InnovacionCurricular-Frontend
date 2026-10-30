@@ -1,9 +1,17 @@
-import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, LogIn } from 'lucide-react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Menu, X, LogIn, LogOut, User } from 'lucide-react';
 import { useState } from 'react';
+import { useAuth } from '../../hooks/useAuth';
 
 const Navbar = () => {
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const { usuario, esAdministrador, logout, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
 
   const enlaces = [
     { to: '/', label: 'Inicio' },
@@ -49,13 +57,38 @@ const Navbar = () => {
                 {enlace.label}
               </NavLink>
             ))}
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-2 bg-usb-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-usb-600 transition-colors shadow-sm"
-            >
-              <LogIn size={16} />
-              Iniciar sesión
-            </Link>
+            {isAuthenticated && esAdministrador && (
+              <>
+                <NavLink
+                  to="/admin"
+                  className="text-sm font-medium transition-colors text-gray-700 hover:text-usb-600"
+                >
+                  Panel Admin
+                </NavLink>
+                <div className="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors group">
+                  <User size={18} className="text-gray-500 group-hover:text-usb-600" />
+                  <span className="text-sm font-medium text-gray-800 group-hover:text-usb-700">
+                    {usuario?.nombreCompleto || 'Usuario'}
+                  </span>
+                  <button
+                    onClick={handleLogout}
+                    className="flex items-center gap-1 text-sm font-medium text-usb-600 hover:text-usb-700 hover:underline transition-colors p-1"
+                  >
+                    <LogOut size={16} /> Cerrar sesión
+                  </button>
+                </div>
+              </>
+            )}
+
+            {!isAuthenticated && (
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-2 bg-usb-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-usb-600 transition-colors shadow-sm"
+              >
+                <LogIn size={16} />
+                Iniciar sesión
+              </Link>
+            )}
           </div>
 
           {/* Botón menú móvil */}
@@ -87,14 +120,43 @@ const Navbar = () => {
                 {enlace.label}
               </NavLink>
             ))}
-            <Link
-              to="/login"
-              onClick={() => setMenuAbierto(false)}
-              className="inline-flex items-center justify-center gap-2 bg-usb-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-usb-600 transition-colors"
-            >
-              <LogIn size={16} />
-              Iniciar sesión
-            </Link>
+            {isAuthenticated && esAdministrador && (
+              <>
+                <NavLink
+                  to="/admin"
+                  onClick={() => setMenuAbierto(false)}
+                  className="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-usb-600"
+                >
+                  Panel Admin
+                </NavLink>
+                <div className="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors group">
+                  <User size={18} className="text-gray-500 group-hover:text-usb-600" />
+                  <span className="text-sm font-medium text-gray-800 group-hover:text-usb-700">
+                    {usuario?.nombreCompleto || 'Usuario'}
+                  </span>
+                  <button
+                    onClick={() => {
+                      setMenuAbierto(false);
+                      handleLogout();
+                    }}
+                    className="flex items-center gap-1 text-sm font-medium text-usb-600 hover:text-usb-700 hover:underline transition-colors p-1"
+                  >
+                    <LogOut size={16} /> Cerrar sesión
+                  </button>
+                </div>
+              </>
+            )}
+
+            {!isAuthenticated && (
+              <Link
+                to="/login"
+                onClick={() => setMenuAbierto(false)}
+                className="inline-flex items-center justify-center gap-2 bg-usb-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-usb-600 transition-colors"
+              >
+                <LogIn size={16} />
+                Iniciar sesión
+              </Link>
+            )}
           </div>
         )}
       </div>
