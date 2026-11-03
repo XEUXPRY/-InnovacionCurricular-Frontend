@@ -28,7 +28,14 @@ import NotFound from './pages/NotFound';
 import { AuthProvider } from './context/AuthContext';
 import RequireAuth from './components/layout/RequireAuth';
 import RequireRole from './components/layout/RequireRole';
-
+import ListaProgramaAc from './pages/admin/programa-ac/ListaProgramaAc';
+import ListaProgramaPes from './pages/admin/programa-pes/ListaProgramaPes';
+import ListaProgramaCi from './pages/admin/programa-ci/ListaProgramaCi';
+import ListaAnPrograma from './pages/admin/an-programa/ListaAnPrograma';
+import ListaEnfoqueRc from './pages/admin/enfoque-rc/ListaEnfoqueRc';
+import ListaAaRc from './pages/admin/aa-rrc/ListaAaRc';
+import ListaDocentes from './pages/admin/Docentes/ListaDocentes';
+import ListaAlianzas from './pages/admin/alianzas/ListaAlianzas';
 
 function App() {
   return (
@@ -59,11 +66,20 @@ function App() {
           <Route path="admin/aliados" element={<RequireAuth><ListaAliados /></RequireAuth>} />
           <Route path="admin/facultades" element={<RequireAuth><ListaFacultades /></RequireAuth>} />
           <Route path="admin/programas" element={<RequireAuth><ListaProgramas /></RequireAuth>} />
+          <Route path="admin/programa-pe" element={<RequireAuth><ListaProgramaPes /></RequireAuth>} />
           <Route path="admin/acreditaciones" element={<RequireAuth><ListaAcreditaciones /></RequireAuth>} />
           <Route path="admin/registro-calificados" element={<RequireAuth><ListaRegistroCalificados /></RequireAuth>} />
           <Route path="admin/activ-academicas" element={<RequireAuth><ListaActivAcademicas /></RequireAuth>} />
           <Route path="admin/pasantias" element={<RequireAuth><ListaPasantias /></RequireAuth>} />
           <Route path="admin/premios" element={<RequireAuth><ListaPremios /></RequireAuth>} />
+          <Route path="admin/programa-ac" element={<RequireAuth><ListaProgramaAc /></RequireAuth>} />
+          <Route path="admin/programa-ci" element={<RequireAuth><ListaProgramaCi /></RequireAuth>} />
+          <Route path="admin/programa-an" element={<RequireAuth><ListaAnPrograma /></RequireAuth>} />
+          <Route path="admin/enfoque-rc" element={<RequireAuth><ListaEnfoqueRc /></RequireAuth>} />
+          <Route path="admin/aa-rrc" element={<RequireAuth><ListaAaRc /></RequireAuth>} />
+          <Route path="admin/Docentes" element={<RequireAuth><ListaDocentes /></RequireAuth>} />
+          <Route path="admin/alianzas" element={<RequireAuth><ListaAlianzas /></RequireAuth>} />
+
           <Route
             path="admin/roles"
             element={

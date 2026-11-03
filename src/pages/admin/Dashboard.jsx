@@ -19,6 +19,14 @@ const adminItems = [
   { path: 'usuarios', titulo: 'Usuarios', desc: 'Gestión de usuarios del sistema' },
   { path: 'roles', titulo: 'Roles', desc: 'Roles y permisos de acceso' },
   { path: 'rol-usuarios', titulo: 'Asignación de Roles', desc: 'Asignar roles a usuarios' },
+  { path: 'programa-ac', titulo: 'Programa y area de conocimiento', desc: 'Gestión de programas académicos' },
+  { path: 'programa-pe', titulo: 'Programa - Práctica/Estrategia', desc: 'Relación entre programas y prácticas' },
+  { path: 'programa-ci', titulo: 'Programa - Competencia/Inteligencia', desc: 'Relación entre programas y competencias' },
+  { path: 'programa-an', titulo: 'Programa - Aspecto Normativo', desc: 'Relación entre programas y aspectos normativos' },
+  { path: 'enfoque-rc', titulo: 'Enfoque - Resultados de Aprendizaje', desc: 'Relación entre enfoques y resultados de aprendizaje' },
+  { path: 'aa-rrc', titulo: 'Actividad - Registro Calificado', desc: 'Asignación de actividades académicas a los registros calificados por componente y semestre' },
+  { path: 'Docentes', titulo: 'Docentes', desc: 'Gestión de docentes del sistema' },
+  { path: 'alianzas', titulo: 'Alianzas', desc: 'Gestión de alianzas del sistema' },
 ];
 
 const Dashboard = () => {
