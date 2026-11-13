@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useRoles } from '../../../hooks/useRoles';
 import { Boton, Input, Textarea, Modal, Alerta } from '../../../components/ui';
 import { Trash, Edit2, Plus } from 'lucide-react';
+import { rolesService } from '../../../services/roles';
 
 const ListaRoles = () => {
   const { items: roles, cargando, error, recargar } = useRoles();

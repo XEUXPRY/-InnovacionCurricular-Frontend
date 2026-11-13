@@ -42,76 +42,50 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="servicios" element={<Servicios />} />
-          <Route path="soporte" element={<Soporte />} />
-          <Route path="contacto" element={<Contacto />} />
-          <Route path="nosotros" element={<Nosotros />} />
-          <Route path="login" element={<Login />} />
-          <Route
-            path="admin"
-            element={
-              <RequireAuth>
-                <Dashboard />
-              </RequireAuth>
-            }
-          />
-          <Route path="admin/enfoques" element={<RequireAuth><ListaEnfoques /></RequireAuth>} />   {/* ← NUEVO */}
-          <Route path="admin/practicas-estrategias" element={<RequireAuth><ListaPracticas /></RequireAuth>} />
-          <Route path="admin/areas-conocimiento" element={<RequireAuth><ListaAreas /></RequireAuth>} />
-          <Route path="admin/universidades" element={<RequireAuth><ListaUniversidades /></RequireAuth>} />
-          <Route path="admin/aspectos-normativos" element={<RequireAuth><ListaAspectos /></RequireAuth>} />
-          <Route path="admin/car-innovacion" element={<RequireAuth><ListaCarInnovaciones /></RequireAuth>} />
-          <Route path="admin/aliados" element={<RequireAuth><ListaAliados /></RequireAuth>} />
-          <Route path="admin/facultades" element={<RequireAuth><ListaFacultades /></RequireAuth>} />
-          <Route path="admin/programas" element={<RequireAuth><ListaProgramas /></RequireAuth>} />
-          <Route path="admin/programa-pe" element={<RequireAuth><ListaProgramaPes /></RequireAuth>} />
-          <Route path="admin/acreditaciones" element={<RequireAuth><ListaAcreditaciones /></RequireAuth>} />
-          <Route path="admin/registro-calificados" element={<RequireAuth><ListaRegistroCalificados /></RequireAuth>} />
-          <Route path="admin/activ-academicas" element={<RequireAuth><ListaActivAcademicas /></RequireAuth>} />
-          <Route path="admin/pasantias" element={<RequireAuth><ListaPasantias /></RequireAuth>} />
-          <Route path="admin/premios" element={<RequireAuth><ListaPremios /></RequireAuth>} />
-          <Route path="admin/programa-ac" element={<RequireAuth><ListaProgramaAc /></RequireAuth>} />
-          <Route path="admin/programa-ci" element={<RequireAuth><ListaProgramaCi /></RequireAuth>} />
-          <Route path="admin/programa-an" element={<RequireAuth><ListaAnPrograma /></RequireAuth>} />
-          <Route path="admin/enfoque-rc" element={<RequireAuth><ListaEnfoqueRc /></RequireAuth>} />
-          <Route path="admin/aa-rrc" element={<RequireAuth><ListaAaRc /></RequireAuth>} />
-          <Route path="admin/Docentes" element={<RequireAuth><ListaDocentes /></RequireAuth>} />
-          <Route path="admin/alianzas" element={<RequireAuth><ListaAlianzas /></RequireAuth>} />
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="servicios" element={<Servicios />} />
+            <Route path="soporte" element={<Soporte />} />
+            <Route path="contacto" element={<Contacto />} />
+            <Route path="nosotros" element={<Nosotros />} />
+            <Route path="login" element={<Login />} />
+            
+            {/* RUTAS PROTEGIDAS BÁSICAS (Cualquier usuario logueado) */}
+            <Route element={<RequireAuth />}>
+              <Route path="admin" element={<Dashboard />} />
+              <Route path="admin/enfoques" element={<ListaEnfoques />} />
+              <Route path="admin/practicas-estrategias" element={<ListaPracticas />} />
+              <Route path="admin/areas-conocimiento" element={<ListaAreas />} />
+              <Route path="admin/universidades" element={<ListaUniversidades />} />
+              <Route path="admin/aspectos-normativos" element={<ListaAspectos />} />
+              <Route path="admin/car-innovacion" element={<ListaCarInnovaciones />} />
+              <Route path="admin/aliados" element={<ListaAliados />} />
+              <Route path="admin/facultades" element={<ListaFacultades />} />
+              <Route path="admin/programas" element={<ListaProgramas />} />
+              <Route path="admin/programa-pe" element={<ListaProgramaPes />} />
+              <Route path="admin/acreditaciones" element={<ListaAcreditaciones />} />
+              <Route path="admin/registro-calificados" element={<ListaRegistroCalificados />} />
+              <Route path="admin/activ-academicas" element={<ListaActivAcademicas />} />
+              <Route path="admin/pasantias" element={<ListaPasantias />} />
+              <Route path="admin/premios" element={<ListaPremios />} />
+              <Route path="admin/programa-ac" element={<ListaProgramaAc />} />
+              <Route path="admin/programa-ci" element={<ListaProgramaCi />} />
+              <Route path="admin/programa-an" element={<ListaAnPrograma />} />
+              <Route path="admin/enfoque-rc" element={<ListaEnfoqueRc />} />
+              <Route path="admin/aa-rrc" element={<ListaAaRc />} />
+              <Route path="admin/Docentes" element={<ListaDocentes />} />
+              <Route path="admin/alianzas" element={<ListaAlianzas />} />
+            </Route>
 
-          <Route
-            path="admin/roles"
-            element={
-              <RequireAuth>
-                <RequireRole rolRequerido="Administrador">
-                  <ListaRoles />
-                </RequireRole>
-              </RequireAuth>
-            }
-          />
-          <Route
-            path="admin/usuarios"
-            element={
-              <RequireAuth>
-                <RequireRole rolRequerido="Administrador">
-                  <ListaUsuarios />
-                </RequireRole>
-              </RequireAuth>
-            }
-          />
-          <Route
-            path="admin/rol-usuarios"
-            element={
-              <RequireAuth>
-                <RequireRole rolRequerido="Administrador">
-                  <ListaRolUsuarios />
-                </RequireRole>
-              </RequireAuth>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
-        </Route>
+            {/* RUTAS EXCLUSIVAS DEL ADMINISTRADOR */}
+            <Route element={<RequireRole rolRequerido="Admin" />}>
+              <Route path="admin/usuarios" element={<ListaUsuarios />} />
+              <Route path="admin/roles" element={<ListaRoles />} />
+              <Route path="admin/rol-usuarios" element={<ListaRolUsuarios />} />
+            </Route>
+
+            <Route path="*" element={<NotFound />} />
+          </Route>
         </Routes>
       </AuthProvider>
     </BrowserRouter>

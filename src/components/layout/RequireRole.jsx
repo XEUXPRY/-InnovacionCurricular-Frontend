@@ -1,24 +1,21 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 
-const RequireRole = ({ children, rolRequerido = 'Administrador' }) => {
-  const { esAdministrador, cargando } = useAuth();
+const RequireRole = ({ rolRequerido }) => {
+  const { usuario, isAuthenticated, cargando } = useAuth();
 
-  if (cargando) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-usb-500"></div>
-      </div>
-    );
-  }
+  if (cargando) return <div className="p-8 text-center text-gray-500">Validando permisos...</div>;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
 
-  const tieneRol = rolRequerido === 'Administrador' ? esAdministrador : true;
+  // Convertimos a minúsculas para evitar errores de tipeo (Admin vs admin)
+  const rolUsuario = usuario?.rol?.toLowerCase() || '';
+  const esAdmin = rolUsuario === 'admin' || rolUsuario === 'administrador';
 
-  if (!tieneRol) {
+  if (rolRequerido === 'Admin' && !esAdmin) {
     return <Navigate to="/admin" replace />;
   }
 
-  return children;
+  return <Outlet />;
 };
 
 export default RequireRole;

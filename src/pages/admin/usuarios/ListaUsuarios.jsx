@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useUsuarios } from '../../../hooks/useUsuarios';
 import { Boton, Input, Modal, Alerta } from '../../../components/ui';
 import { Trash, Edit2, Plus } from 'lucide-react';
+import { usuariosService } from '../../../services/usuarios';
 
 const ListaUsuarios = () => {
   const { items: usuarios, cargando, error, recargar } = useUsuarios();

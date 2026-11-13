@@ -2,34 +2,22 @@ import axios from 'axios';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5046/api',
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  headers: { 'Content-Type': 'application/json' },
 });
 
-// Interceptor para inyectar el token Bearer en cada petición
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('usb_token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('usb_token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
 
-// Interceptor para manejar respuestas de error (401/403 -> redirigir al login)
+// 👇 SIN REDIRECCIONES, SOLO LOGS
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401 || error.response?.status === 403) {
-      localStorage.removeItem('usb_token');
-      localStorage.removeItem('usb_usuario');
-      if (window.location.pathname !== '/login') {
-        window.location.href = '/login';
-      }
-    }
+    console.log("Error en API:", error.response?.status);
     return Promise.reject(error);
   }
 );

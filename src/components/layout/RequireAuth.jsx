@@ -1,22 +1,15 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 
-const RequireAuth = ({ children }) => {
+const RequireAuth = () => {
   const { isAuthenticated, cargando } = useAuth();
 
-  if (cargando) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-usb-500"></div>
-      </div>
-    );
-  }
+  // 👇 ESTO ES VITAL: Si está cargando, no redirigimos, mostramos un mensaje
+  if (cargando) return <div className="p-8 text-center text-gray-500">Validando sesión...</div>;
 
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
 
-  return children;
+  return <Outlet />;
 };
 
 export default RequireAuth;

@@ -4,6 +4,7 @@ import { useUsuarios } from '../../../hooks/useUsuarios';
 import { useRoles } from '../../../hooks/useRoles';
 import { Boton, Input, Modal, Alerta } from '../../../components/ui';
 import { Trash, Plus } from 'lucide-react';
+import { rolUsuariosService } from '../../../services/rolUsuarios';
 
 const ListaRolUsuarios = () => {
   const { items: asignaciones, cargando, error, recargar } = useRolUsuarios();
