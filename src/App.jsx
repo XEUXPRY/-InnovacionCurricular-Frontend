@@ -10,7 +10,7 @@ import Dashboard from './pages/admin/Dashboard';
 import ListaPracticas from './pages/admin/practicas-estrategias/ListaPracticas';
 import ListaEnfoques from './pages/admin/enfoques/ListaEnfoques'; 
 import ListaAreas from './pages/admin/areas-conocimiento/ListaAreas';
-import ListaUniversidades from './pages/admin/universidades/ListaUniversidades';
+import ListaUniversidades from './pages/admin/Universidades/ListaUniversidades';
 import ListaAspectos from './pages/admin/aspectos-normativos/ListaAspectos';
 import ListaCarInnovaciones from './pages/admin/car-innovacion/ListaCarInnovaciones';
 import ListaAliados from './pages/admin/aliados/ListaAliados';
