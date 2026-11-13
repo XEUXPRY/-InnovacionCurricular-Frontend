@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Plus, Edit, Trash2, RefreshCw } from 'lucide-react';
 import { useDocentes } from '../../../hooks/useDocentes';
-import { docentesService } from '../../../services/Docentes';
+import { docentesService } from '../../../services/docentes';
 import { Boton, Modal, Alerta, Input } from '../../../components/ui';
 
 const ListaDocentes = () => {
